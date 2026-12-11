@@ -39,7 +39,11 @@ const pool = new Pool({
   min: 0,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 5000,
-  maxLifetimeSeconds: 1800,
+    maxLifetimeSeconds: 1800,
+
+  ssl: {
+    rejectUnauthorized: true,
+  },
 });
 
 pool.on("error", (error) => {

@@ -1,9 +1,9 @@
-
+import API_BASE_URL from "../api.js";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Admin.css";
 
-const API = "http://localhost:5000/api/admin/dashboard";
+const API = `${API_BASE_URL}/api/admin/dashboard`;
 const PAGE_SIZE = 10;
 
 function formatRupees(paise) {
@@ -383,7 +383,7 @@ if (!firstResponse.ok || !firstData?.success) {
 
   const handleLogout = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/admin/logout", {
+      const response = await fetch(`${API_BASE_URL}/api/admin/logout`, {
         method: "POST",
         credentials: "include",
       });

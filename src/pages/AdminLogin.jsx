@@ -1,4 +1,4 @@
-
+import API_BASE_URL from "../api.js";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Admin.css";
@@ -24,7 +24,7 @@ function AdminLogin() {
       setIsLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/admin/login",
+        `${API_BASE_URL}/api/admin/login`,
         {
           method: "POST",
           headers: {

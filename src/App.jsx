@@ -1,7 +1,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
-
+import API_BASE_URL from "./api.js";
 import backgroundVideo from "./assets/carrry.webm";
 import {
   BrowserRouter,
@@ -17,7 +17,7 @@ function PaymentPage() {
   const videoRef = useRef(null);
 const checkBackend = async () => {
   try {
-    const response = await fetch("http://localhost:5000/api/health");
+    const response = await fetch(`${API_BASE_URL}/api/health`);
 
     const data = await response.json();
 
@@ -148,7 +148,7 @@ if (!isFormValid) {
 
     // 1. Ask our backend to create a Razorpay order
     const orderResponse = await fetch(
-      "http://localhost:5000/api/payments/create-order",
+      `${API_BASE_URL}/api/payments/create-order`,
       {
         method: "POST",
         headers: {
@@ -189,7 +189,7 @@ if (!isFormValid) {
       handler: async function (response) {
         try {
           const verifyResponse = await fetch(
-            "http://localhost:5000/api/payments/verify-payment",
+           `${API_BASE_URL}/api/payments/verify-payment`,
             {
               method: "POST",
               headers: {
