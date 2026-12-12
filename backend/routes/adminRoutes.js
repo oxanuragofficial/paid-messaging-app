@@ -11,6 +11,16 @@ const router = express.Router();
 
 const COOKIE_NAME = "adminToken";
 const SESSION_DURATION = 8 * 60 * 60 * 1000;
+
+// Cookie configuration for cross-site frontend/backend deployment
+const cookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  path: "/api/admin",
+  maxAge: SESSION_DURATION,
+};
+
 // Validate admin authentication environment variables
 const requiredAdminEnv = [
   "ADMIN_EMAIL",
@@ -39,14 +49,8 @@ if (
 ) {
   throw new Error("ADMIN_PASSWORD_HASH is not a valid bcrypt hash.");
 }
-const cookieOptions = {
-  httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: "strict",
-  path: "/api/admin",
-  maxAge: SESSION_DURATION,
-};
 
+// Login rate limiter
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 5,
@@ -67,13 +71,13 @@ router.post("/login", loginLimiter, async (req, res) => {
     const { email, password } = req.body ?? {};
 
     if (
-  typeof email !== "string" ||
-  typeof password !== "string" ||
-  !email.trim() ||
-  !password ||
-  email.length > 254 ||
-  password.length > 128
-) {
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !email.trim() ||
+      !password ||
+      email.length > 254 ||
+      password.length > 128
+    ) {
       return res.status(400).json({
         success: false,
         message: "Email and password are required.",
@@ -82,11 +86,11 @@ router.post("/login", loginLimiter, async (req, res) => {
 
     const validEmail =
       email.trim().toLowerCase() ===
-      process.env.ADMIN_EMAIL?.trim().toLowerCase();
+      process.env.ADMIN_EMAIL.trim().toLowerCase();
 
     const validPassword = await bcrypt.compare(
       password,
-      process.env.ADMIN_PASSWORD_HASH || "$2b$12$invalidhashplaceholder"
+      process.env.ADMIN_PASSWORD_HASH
     );
 
     if (!validEmail || !validPassword) {
@@ -142,7 +146,6 @@ router.get("/me", authMiddleware, (req, res) => {
   });
 });
 
-
 // ADMIN LOGOUT
 router.post("/logout", authMiddleware, async (req, res) => {
   try {
@@ -157,7 +160,7 @@ router.post("/logout", authMiddleware, async (req, res) => {
     res.clearCookie(COOKIE_NAME, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       path: "/api/admin",
     });
 
@@ -174,6 +177,5 @@ router.post("/logout", authMiddleware, async (req, res) => {
     });
   }
 });
-
 
 export default router;
