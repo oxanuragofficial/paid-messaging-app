@@ -1,16 +1,22 @@
-# React + Vite
+# Paid Message System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple web application that allows users to send paid messages by choosing a custom amount and making a payment through Razorpay.
 
-Currently, two official plugins are available:
+\<p align="center">   \<a href="[https://paid-messaging-app.hindvansianurag.workers.dev](https://paid-messaging-app.hindvansianurag.workers.dev)">     \<img src="[https://img.shields.io/badge/🚀\_View_Live_Project-Open_Website-black?style=for-the-badge](https://img.shields.io/badge/🚀_View_Live_Project-Open_Website-black?style=for-the-badge)" alt="View Live Project" />   \</a> \</p>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## About
 
-## React Compiler
+Users can enter an amount, add their name and message, and proceed with Razorpay Checkout. The application includes payment verification, message storage, and an admin panel.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React + Vite
+- Node.js + Express
+- PostgreSQL (Neon)
+- Razorpay
+- Cloudflare Workers + Render
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+**Note:** Currently running in Razorpay Test Mode.
+
